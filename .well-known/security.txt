@@ -1,0 +1,4 @@
+Contact: mailto:support@byseon.com
+Expires: 2027-10-01T00:00:00Z
+Preferred-Languages: en, ko
+Canonical: https://seongjinpark.com/.well-known/security.txt

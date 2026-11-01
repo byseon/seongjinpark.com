@@ -9,6 +9,8 @@ project:
     - "!README.md"
   resources:
     - CNAME
+    - .well-known/security.txt
+    - .nojekyll
 
 website:
   title: "Seongjin Park"
