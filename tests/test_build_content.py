@@ -20,6 +20,51 @@ class ContentTests(unittest.TestCase):
         self.assertIn('Talks &amp; abstracts', rendered)
         self.assertIn('id="research-count"', rendered)
 
+    def test_verified_patent_is_separate_from_publication_filters_and_count(self):
+        patents = mod.read_patents(ROOT / 'content/patents.json')
+        records = mod.read_publications(ROOT / 'publications.yml')
+        output = mod.render_research(records, patents)
+        self.assertEqual(patents[0]['number'], 'US 12,620,321 B1')
+        self.assertEqual(patents[0]['inventors'], ['Seongjin Park', 'Rutuja Ubale'])
+        self.assertIn('Educational Testing Service', output)
+        self.assertIn('datetime="2026-05-05"', output)
+        self.assertIn('등록일 2026년 5월 5일', output)
+        self.assertIn('data-ko="특허"', output)
+        self.assertIn('data-ko="논문·발표"', output)
+        self.assertLess(output.index('id="patents-heading"'), output.index('id="publications-heading"'))
+        self.assertLess(output.index('id="publications-heading"'), output.index('id="research-search"'))
+        self.assertEqual(output.count('data-publication='), 24)
+        self.assertIn('data-total="24"', output)
+        patent_section = output[output.index('<section class="patent-section"'):output.index('</section>')]
+        self.assertEqual(patent_section.count('data-patent='), 1)
+        self.assertNotIn('data-publication=', patent_section)
+        self.assertNotIn('data-kind=', patent_section)
+        self.assertNotIn('data-search=', patent_section)
+        for key in ('uspto_url', 'justia_url'):
+            self.assertIn('href="' + patents[0][key] + '"', patent_section)
+
+    def test_invalid_patent_metadata_is_rejected(self):
+        patent = mod.read_patents(ROOT / 'content/patents.json')[0]
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'patents.json'
+            for changes, error in [({'issued': '2026-02-30'}, 'day'), ({'inventors': []}, 'inventors'), ({'assignee': ''}, 'assignee'), ({'uspto_url': 'javascript:bad()'}, 'https')]:
+                with self.subTest(changes=changes):
+                    source.write_text(json.dumps([dict(patent, **changes)]))
+                    with self.assertRaisesRegex(ValueError, error):
+                        mod.read_patents(source)
+            source.write_text(json.dumps([patent, patent]))
+            with self.assertRaisesRegex(ValueError, 'Duplicate patent'):
+                mod.read_patents(source)
+
+    def test_patent_copy_is_escaped_and_optional_empty_section_is_omitted(self):
+        patent = dict(mod.read_patents(ROOT / 'content/patents.json')[0], title='<script>bad()</script>', inventors=['A & B'], assignee='<Example>')
+        output = mod.render_patents([patent])
+        self.assertNotIn('<script>', output)
+        self.assertIn('&lt;script&gt;bad()&lt;/script&gt;', output)
+        self.assertIn('A &amp; B', output)
+        self.assertIn('&lt;Example&gt;', output)
+        self.assertEqual(mod.render_patents([]), '')
+
     def test_html_and_attributes_are_escaped_without_losing_author_emphasis(self):
         p = dict(id='test', title='<script>bad()</script>', authors='**Seongjin Park** & <x>', venue='"Journal"', year=2026, kind='Journal articles', scholar_url='https://example.com/?a=1&b=2')
         output = mod.render_research([p])

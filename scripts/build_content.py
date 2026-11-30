@@ -105,6 +105,26 @@ def read_publications(path):
     return sorted(records, key=lambda p: p['year'], reverse=True)
 
 
+def read_patents(path):
+    records = json.loads(path.read_text())
+    if not isinstance(records, list):
+        raise ValueError('patents.json must contain a list')
+    ids = set()
+    for patent in records:
+        for key in ('id', 'number', 'title', 'assignee', 'issued', 'uspto_url', 'justia_url'):
+            if not isinstance(patent.get(key), str) or not patent[key].strip():
+                raise ValueError(f'Missing patent field: {key}')
+        if patent['id'] in ids:
+            raise ValueError(f'Duplicate patent ID: {patent["id"]}')
+        ids.add(patent['id'])
+        if not isinstance(patent.get('inventors'), list) or not patent['inventors'] or any(not isinstance(name, str) or not name.strip() for name in patent['inventors']):
+            raise ValueError('Patent inventors must be a nonempty list of names')
+        date.fromisoformat(patent['issued'])
+        for key in ('uspto_url', 'justia_url'):
+            https_url(patent[key])
+    return sorted(records, key=lambda patent: patent['issued'], reverse=True)
+
+
 def draft_note_paths(root):
     """Source paths explicitly withheld from the published website."""
     return [path for path in sorted((root / 'notes').glob('*/index.qmd'))
@@ -142,10 +162,31 @@ def page_head(title, description_en, description_ko):
     return '<div class="page-head"><h1>' + escape(title) + '</h1>' + bilingual(description_en, description_ko, 'p', ' class="lede"') + '</div>'
 
 
-def render_research(records):
+def render_patents(patents):
+    if not patents:
+        return ''
+    content = '<section class="patent-section" aria-labelledby="patents-heading"><div class="section-head">' + bilingual('Patents', '특허', 'h2', ' id="patents-heading"') + '</div>'
+    for patent in patents:
+        issued = date.fromisoformat(patent['issued'])
+        date_en = f'{issued.strftime("%B")} {issued.day}, {issued.year}'
+        date_ko = f'{issued.year}년 {issued.month}월 {issued.day}일'
+        content += f'<article class="entry pub-entry" data-patent="{escape(patent["id"])}"><div class="meta"><span class="tag">{escape(patent["number"])}</span></div>'
+        content += f'<h3 class="pub-title"><a href="{https_url(patent["uspto_url"])}" target="_blank" rel="noreferrer">{escape(patent["title"])}</a></h3>'
+        content += '<p class="pub-authors">' + bilingual('Inventors', '발명자') + ': ' + ' · '.join(escape(name) for name in patent['inventors']) + '</p>'
+        content += '<p class="pub-venue">' + bilingual('Assignee', '특허권자') + ': ' + escape(patent['assignee']) + '</p>'
+        content += '<p class="pub-venue">' + bilingual(f'Issued {date_en}', f'등록일 {date_ko}', 'time', f' datetime="{escape(patent["issued"])}"') + '</p><div class="pub-links">'
+        for key, label in [('uspto_url', 'USPTO'), ('justia_url', 'Justia')]:
+            content += f'<a href="{https_url(patent[key])}" target="_blank" rel="noreferrer">{label} ↗</a>'
+        content += '</div></article>'
+    return content + '</section>'
+
+
+def render_research(records, patents=()):
     count = len(records)
     counts = Counter(p['kind'] for p in records)
     content = page_head('Research', 'How we hear speech. How machines understand it. Research in phonetics, perception, and speech technology.', '말소리를 듣고 이해하는 과정과 이를 바탕으로 한 음성 기술을 연구합니다.')
+    content += render_patents(patents)
+    content += '<div class="section-head">' + bilingual('Publications', '논문·발표', 'h2', ' id="publications-heading"') + '</div>'
     content += '<div class="research-top"><a href="https://scholar.google.com/citations?user=-Bc2U_oAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar ↗</a></div>'
     content += '<div class="js-only" hidden><label class="research-search">' + bilingual('Find a publication', '논문·발표 검색') + '<input id="research-search" type="search" placeholder="Title, author, venue, or year" data-placeholder-en="Title, author, venue, or year" data-placeholder-ko="제목, 저자, 학술지·학회명, 연도로 검색" autocomplete="off"></label><div class="filters" aria-label="Publication type">'
     for kind, ko in {'All': '전체', **KINDS}.items():
@@ -209,12 +250,13 @@ def render_home_work(notes, tools):
 
 def build(root=ROOT):
     records = read_publications(root / 'publications.yml')
+    patents = read_patents(root / 'content/patents.json')
     notes = read_notes(root)
     tools = json.loads((root / 'content/tools.json').read_text())
     if len({t['name'] for t in tools}) != len(tools):
         raise ValueError('Duplicate tool name')
     outputs = {
-        'publications.qmd': render_research(records),
+        'publications.qmd': render_research(records, patents),
         'software.qmd': render_tools(tools),
         'notes/index.qmd': render_notes(notes),
         'includes/recent-notes.html': render_home_work(notes, tools),

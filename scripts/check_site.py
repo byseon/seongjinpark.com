@@ -23,6 +23,7 @@ class PageParser(HTMLParser):
         self.stack = []
         self.body_classes = set()
         self.publications = []
+        self.patents = []
         self.note_links = []
         self.active_note_link = None
 
@@ -35,6 +36,8 @@ class PageParser(HTMLParser):
                 self.references.append(attrs[field])
         if attrs.get('srcset'):
             self.references.extend(candidate.strip().split()[0] for candidate in attrs['srcset'].split(',') if candidate.strip())
+        if 'data-patent' in attrs:
+            self.patents.append(attrs['data-patent'])
         if 'data-publication' in attrs:
             self.publications.append(attrs['data-publication'])
         if tag == 'a' and 'note-entry' in attrs.get('class', '').split():
@@ -144,6 +147,11 @@ def audit(root=ROOT):
         found_ids = Counter(research.publications)
         if found_ids != expected_ids or any(n != 1 for n in found_ids.values()):
             issues.append(f'publications.html: expected each of {len(records)} source records exactly once, found {len(research.publications)} entries')
+    patents_path = root / 'content/patents.json'
+    if research is not None and patents_path.exists():
+        patents = json.loads(patents_path.read_text())
+        if Counter(research.patents) != Counter(p['id'] for p in patents) or any(n != 1 for n in Counter(research.patents).values()):
+            issues.append(f'publications.html: expected each of {len(patents)} patents exactly once')
     return issues, len(parsed), len(records)
 
 

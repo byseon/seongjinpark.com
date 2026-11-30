@@ -12,3 +12,5 @@ h1,h2,h3{color:var(--ink)}h1{font:normal clamp(46px,5.2vw,72px)/1.07 var(--serif
 /* Korean translated headings and Korean-authored notes use the bold face. */
 :is(h1,h2,h3)[data-ko]:lang(ko),:is(h1,h2,h3) [data-ko]:lang(ko),.note-page main[lang=ko] :is(h1,h2,h3){font-weight:700}
 .featured-work{padding:30px 0 65px}
+
+.patent-section{margin-bottom:54px;max-width:960px}

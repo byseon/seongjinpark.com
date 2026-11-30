@@ -137,3 +137,13 @@ The same post-render hook adds a content-hash `v` query to local `styles.css`
 and `styles-dark.css` stylesheet links. The filenames stay unchanged; the
 version changes only when the CSS bytes change, so returning browsers load
 updated typography and layout without a manual cache reset.
+
+## Patents
+
+`content/patents.json` stores verified patents separately from the Scholar
+publication inventory. Each entry has a stable `id`, display `number`, `title`,
+`inventors` list, `assignee`, ISO `issued` date, and HTTPS `uspto_url` /
+`justia_url` sources. The Research page shows patents above Publications;
+patents are not included in the publication count, search, or category filters.
+Verify dates and inventor/assignee details against the official patent record
+before adding an entry.
