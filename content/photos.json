@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "night",
+    "filename": "DSCF1667",
+    "alt": "Stars above silhouetted trees",
+    "width": 1800,
+    "height": 1200,
+    "light": false,
+    "wide": true
+  },
+  {
+    "slug": "neon",
+    "filename": "DSCF3374",
+    "alt": "Red and green neon through leaves",
+    "width": 1200,
+    "height": 1800,
+    "light": false,
+    "wide": false
+  },
+  {
+    "slug": "autumn",
+    "filename": "P1012018",
+    "alt": "Golden leaves against a blue sky",
+    "width": 1200,
+    "height": 1800,
+    "light": true,
+    "wide": false
+  },
+  {
+    "slug": "sunset",
+    "filename": "DSCF2624",
+    "alt": "Birds crossing a golden sky",
+    "width": 1800,
+    "height": 1200,
+    "light": false,
+    "wide": true
+  },
+  {
+    "slug": "water",
+    "filename": "DSCF2044",
+    "alt": "Trees reflected in still blue water",
+    "width": 1199,
+    "height": 1800,
+    "light": false,
+    "wide": false
+  },
+  {
+    "slug": "street",
+    "filename": "P1012045",
+    "alt": "An autumn street beneath a bridge",
+    "width": 1200,
+    "height": 1800,
+    "light": true,
+    "wide": false
+  },
+  {
+    "slug": "detail",
+    "filename": "DSCF2316",
+    "alt": "A woven bag on a turquoise chair",
+    "width": 1800,
+    "height": 1199,
+    "light": true,
+    "wide": false
+  },
+  {
+    "slug": "studio",
+    "filename": "DSCF2490",
+    "alt": "A microphone in warm window light",
+    "width": 1800,
+    "height": 1200,
+    "light": true,
+    "wide": false
+  }
+]

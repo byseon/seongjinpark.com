@@ -1,54 +1,29 @@
 project:
   type: website
   output-dir: docs
+  pre-render: python3 scripts/build_content.py
   render:
     - "*.qmd"
     - "notes/"
-    - "!PROJECT.md"
-    - "!CLAUDE.md"
-    - "!README.md"
   resources:
     - CNAME
     - .well-known/security.txt
     - .nojekyll
-
+    - assets/
+    - cv/CV.pdf
 website:
   title: "Seongjin Park"
-  description: "Academic homepage — phonetics, speech technology, pronunciation assessment"
+  description: "Phonetics, speech technology, research tools, notes, music, and photography."
   site-url: https://seongjinpark.com
-  navbar:
-    background: "#1e3a5f"
-    foreground: "#ffffff"
-    left:
-      - href: index.qmd
-        text: Home
-      - href: cv.qmd
-        text: CV
-      - href: publications.qmd
-        text: Publications
-      - href: software.qmd
-        text: Software
-      - href: notes/index.qmd
-        text: Notes
-      - href: contact.qmd
-        text: Contact
-    right:
-      - icon: github
-        href: https://github.com/byseon
-      - icon: mortarboard
-        href: https://scholar.google.com/citations?user=-Bc2U_oAAAAJ&hl=en
-
+  search: false
 format:
   html:
-    theme:
-      light: [cosmo, styles.css]
-      dark: [cosmo, styles-dark.css]
-    mainfont: "IBM Plex Sans"
-    monofont: "JetBrains Mono"
-    fontsize: "17px"
+    theme: none
+    css: [styles.css, styles-dark.css]
     toc: false
-    page-layout: article
-    include-in-header:
-      text: |
-        <meta http-equiv="X-Content-Type-Options" content="nosniff">
-        <meta name="referrer" content="strict-origin-when-cross-origin">
+    lang: en
+    include-in-header: includes/head.html
+    include-before-body: includes/header.html
+    include-after-body: includes/footer.html
+    link-external-newwindow: true
+    anchor-sections: false

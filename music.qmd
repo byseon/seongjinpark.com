@@ -1,0 +1,9 @@
+---
+title: "Music"
+description: "Listen to Jin & J on Spotify."
+body-classes: content-index
+---
+
+```{=html}
+<div class="portfolio-head"><div><p class="eyebrow">A SPACE FOR SOUND</p><h1>Music</h1></div><p data-en="Another way of putting things into words." data-ko="음악으로 남긴 이야기.">Another way of putting things into words.</p></div><section class="artist-feature"><figure><a class="photo-link" href="/assets/photos/sunset.jpg" data-photo aria-label="Enlarge photograph: Birds crossing a golden sky"><span class="photo-frame"><img src="/assets/photos/sunset.jpg" srcset="/assets/photos/sunset-900.jpg 900w, /assets/photos/sunset.jpg 1800w" sizes="(max-width: 620px) 100vw, 55vw" width="1800" height="1200" alt="Birds crossing a golden sky" loading="eager" decoding="async"><span class="photo-mark" aria-hidden="true"></span></span></a></figure><div class="artist-copy"><p class="eyebrow">LISTEN / SPOTIFY</p><h2>Jin &amp; J</h2><p data-en="Songs for the moments in between." data-ko="Jin &amp; J의 음악을 들어보세요.">Songs for the moments in between.</p><a class="small-link" href="https://open.spotify.com/artist/01ThAJgM52ZkQaMF4Fe12Q" target="_blank" rel="noreferrer">Jin &amp; J on Spotify ↗</a><div class="embed-area js-only" id="embed-area" hidden><button class="player-cover" id="load-player" type="button"><span class="play-icon" aria-hidden="true">▶</span><span><span data-en="Listen to Jin &amp; J" data-ko="Jin &amp; J 듣기">Listen to Jin &amp; J</span><small data-en="Load Spotify player" data-ko="플레이어 열기">Load Spotify player</small></span></button></div></div></section><div class="music-signoff"><span>Music / Jin &amp; J</span><a href="/photo.html"><span data-en="A few things seen along the way" data-ko="사진도 둘러보세요">A few things seen along the way</span> — Photo ↗</a></div>
+```

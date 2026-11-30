@@ -3,6 +3,8 @@ title: "New Tool: claude-deliberate"
 date: "2026-02-21"
 description: "A Claude Code plugin for structured multi-agent discussions and Architecture Decision Records."
 categories: [tools]
+lang: en
+body-classes: note-page
 ---
 
 I released [claude-deliberate](https://github.com/byseon/claude-deliberate), a plugin for Claude Code that adds structured multi-agent discussions and Architecture Decision Records (ADRs) to any project.

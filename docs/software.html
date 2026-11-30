@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Software – Seongjin Park</title>
+<title>Tools – Seongjin Park</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,456 +20,53 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
-<script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6fc1f681d86d4e53dcc9efd1023f6515.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-f33f480b7fb1fb45be3b0f7068b36a1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-6fc1f681d86d4e53dcc9efd1023f6515.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
-  "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
-    "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
-  }
-}</script>
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-html-734cb40618f438257b19a1e532635a32.min.css" rel="stylesheet" append-hash="true" data-mode="light">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<script src="./assets/theme-init.js"></script>
 
 
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-dark.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
-    const toggleBodyColorMode = (bsSheetEl) => {
-      const mode = bsSheetEl.getAttribute("data-mode");
-      const bodyEl = window.document.querySelector("body");
-      if (mode === "dark") {
-        bodyEl.classList.add("quarto-dark");
-        bodyEl.classList.remove("quarto-light");
-      } else {
-        bodyEl.classList.add("quarto-light");
-        bodyEl.classList.remove("quarto-dark");
-      }
-    }
-    const toggleBodyColorPrimary = () => {
-      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
-      if (bsSheetEl) {
-        toggleBodyColorMode(bsSheetEl);
-      }
-    }
-    const setColorSchemeToggle = (alternate) => {
-      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-      for (let i=0; i < toggles.length; i++) {
-        const toggle = toggles[i];
-        if (toggle) {
-          if (alternate) {
-            toggle.classList.add("alternate");
-          } else {
-            toggle.classList.remove("alternate");
-          }
-        }
-      }
-    };
-    const toggleColorMode = (alternate) => {
-      // Switch the stylesheets
-      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
-      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-      manageTransitions('#quarto-margin-sidebar .nav-link', false);
-      if (alternate) {
-        // note: dark is layered on light, we don't disable primary!
-        enableStylesheet(alternateStylesheets);
-        for (const sheetNode of alternateStylesheets) {
-          if (sheetNode.id === "quarto-bootstrap") {
-            toggleBodyColorMode(sheetNode);
-          }
-        }
-      } else {
-        disableStylesheet(alternateStylesheets);
-        enableStylesheet(primaryStylesheets)
-        toggleBodyColorPrimary();
-      }
-      manageTransitions('#quarto-margin-sidebar .nav-link', true);
-      // Switch the toggles
-      setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
-      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-        manageTransitions("body", false);
-        window.scrollTo(0, 1);
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-          manageTransitions("body", true);
-        }, 40);
-      }
-    }
-    const disableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        stylesheet.rel = 'disabled-stylesheet';
-      }
-    }
-    const enableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
-          stylesheet.rel = 'stylesheet';
-        }
-      }
-    }
-    const manageTransitions = (selector, allowTransitions) => {
-      const els = window.document.querySelectorAll(selector);
-      for (let i=0; i < els.length; i++) {
-        const el = els[i];
-        if (allowTransitions) {
-          el.classList.remove('notransition');
-        } else {
-          el.classList.add('notransition');
-        }
-      }
-    }
-    const isFileUrl = () => {
-      return window.location.protocol === 'file:';
-    }
-    const hasAlternateSentinel = () => {
-      let styleSentinel = getColorSchemeSentinel();
-      if (styleSentinel !== null) {
-        return styleSentinel === "alternate";
-      } else {
-        return false;
-      }
-    }
-    const setStyleSentinel = (alternate) => {
-      const value = alternate ? "alternate" : "default";
-      if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
-      } else {
-        localAlternateSentinel = value;
-      }
-    }
-    const getColorSchemeSentinel = () => {
-      if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
-        return storageValue != null ? storageValue : localAlternateSentinel;
-      } else {
-        return localAlternateSentinel;
-      }
-    }
-    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-      let newTheme = '';
-      if(authorPrefersDark) {
-        newTheme = isAlternate ? baseTheme : alternateTheme;
-      } else {
-        newTheme = isAlternate ? alternateTheme : baseTheme;
-      }
-      const changeGiscusTheme = () => {
-        // From: https://github.com/giscus/giscus/issues/336
-        const sendMessage = (message) => {
-          const iframe = document.querySelector('iframe.giscus-frame');
-          if (!iframe) return;
-          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-        }
-        sendMessage({
-          setConfig: {
-            theme: newTheme
-          }
-        });
-      }
-      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-      if (isGiscussLoaded) {
-        changeGiscusTheme();
-      }
-    };
-    const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
-      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-    // Dark / light mode switch
-    window.quartoToggleColorScheme = () => {
-      // Read the current dark / light value
-      let toAlternate = !hasAlternateSentinel();
-      toggleColorMode(toAlternate);
-      setStyleSentinel(toAlternate);
-      toggleGiscusIfUsed(toAlternate, darkModeDefault);
-      window.dispatchEvent(new Event('resize'));
-    };
-    // Switch to dark mode if need be
-    if (hasAlternateSentinel()) {
-      toggleColorMode(true);
-    } else {
-      toggleColorMode(false);
-    }
-  </script>
+<body class="content-index">
 
-<div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
-      <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Seongjin Park</span>
-    </a>
-  </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-  <span class="navbar-toggler-icon"></span>
-</button>
-          <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./cv.html"> 
-<span class="menu-text">CV</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./publications.html"> 
-<span class="menu-text">Publications</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="./software.html" aria-current="page"> 
-<span class="menu-text">Software</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./notes/index.html"> 
-<span class="menu-text">Notes</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./contact.html"> 
-<span class="menu-text">Contact</span></a>
-  </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/byseon"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://scholar.google.com/citations?user=-Bc2U_oAAAAJ&amp;hl=en"> <i class="bi bi-mortarboard" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-</ul>
-          </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
-</div>
-      </div> <!-- /container-fluid -->
-    </nav>
-</header>
-<!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
-<!-- sidebar -->
-<!-- margin-sidebar -->
-    
-<!-- main -->
-<main class="content" id="quarto-document-content">
+<a class="skip-link" href="#quarto-document-content">Skip to content</a>
+<header class="site-header shell"><div class="nav"><a href="./index.html" class="brand" aria-label="Seongjin Park, home">Seongjin Park<span>.</span></a><nav aria-label="Main navigation"><a href="./notes/index.html">Notes</a><a href="./publications.html">Research</a><a href="./software.html">Tools</a><a href="./music.html">Music</a><a href="./photo.html">Photo</a><a href="./about.html">About</a></nav><div class="site-controls js-only" hidden=""><button class="language" aria-label="Switch interface language" id="language">KO</button><button class="theme-toggle" id="theme-toggle" aria-label="Switch colour theme" title="Switch colour theme">◐</button></div></div></header>
 
+<div id="quarto-content"><main id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title">Tools</h1></header>
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Software</h1>
-</div>
-
-
-
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
+<header id="title-block-header">
 
 
 </header>
 
 
-<p>Open-source tools and libraries.</p>
-<div class="software-grid">
-<div class="software-card">
-<h3 class="anchored">
-claude-deliberate
-</h3>
-<p>
-Structured multi-agent discussions and Architecture Decision Records for any Claude Code project. Ideate, debate, decide — everything is just markdown in git.
-</p>
-<p class="text-secondary">
-TypeScript / Claude Code Plugin
-</p>
-<div class="card-links">
-<a href="https://github.com/byseon/claude-deliberate">GitHub</a>
-</div>
-</div>
-<div class="software-card">
-<h3 class="anchored">
-automatic_speech_eval
-</h3>
-<p>
-Toolkit for automatic evaluation of L2 speech, supporting pronunciation assessment and proficiency scoring. Used in research on comparing native and non-native speech for ASR systems.
-</p>
-<p class="text-secondary">
-C++
-</p>
-<div class="card-links">
-<a href="https://github.com/byseon/automatic_speech_eval">GitHub</a>
-</div>
-</div>
-<div class="software-card">
-<h3 class="anchored">
-proficiency_judgment
-</h3>
-<p>
-Neural network-based system for automatic proficiency judgment of non-native speech. Evaluates accentedness, fluency, and comprehensibility dimensions, as described in Park &amp; Culnan (2019, 2021).
-</p>
-<p class="text-secondary">
-Python
-</p>
-<div class="card-links">
-<a href="https://github.com/byseon/proficiency_judgment">GitHub</a>
-</div>
-</div>
-<div class="software-card">
-<h3 class="anchored">
-phonetics_scripts
-</h3>
-<p>
-Curated collection of Praat and Python scripts for phonetics research. Includes tools for TextGrid manipulation, acoustic measurement extraction, and batch processing of speech data.
-</p>
-<p class="text-secondary">
-Praat / Python
-</p>
-<div class="card-links">
-<a href="https://github.com/byseon/phonetics_scripts">GitHub</a>
-</div>
-</div>
-<div class="software-card">
-<h3 class="anchored">
-diphone_probability
-</h3>
-<p>
-Scripts for analyzing diphone probability data (Warner et al., 2005), used in research on the role of probability and duration in speech perception (Park &amp; Warner, 2023, <em>Speech Communication</em>).
-</p>
-<p class="text-secondary">
-Python
-</p>
-<div class="card-links">
-<a href="https://github.com/byseon/diphone_probability">GitHub</a>
-</div>
-</div>
-<div class="software-card">
-<h3 class="anchored">
-praat-phonetics-toolkit
-</h3>
-<p>
-Comprehensive toolkit for acoustic analysis with Praat. (coming soon)
-</p>
-<p class="text-secondary">
-Praat / Python
-</p>
-<div class="card-links">
-<a href="#">GitHub</a>
-</div>
-</div>
-<div class="software-card">
-<h3 class="anchored">
-pronunciation-eval-pipeline
-</h3>
-<p>
-End-to-end pipeline for pronunciation evaluation. (coming soon)
-</p>
-<p class="text-secondary">
-Python
-</p>
-<div class="card-links">
-<a href="#">GitHub</a>
-</div>
-</div>
-<div class="software-card">
-<h3 class="anchored">
-l2-acoustic-analysis
-</h3>
-<p>
-Acoustic analysis tools for L2 speech research. (coming soon)
-</p>
-<p class="text-secondary">
-Python
-</p>
-<div class="card-links">
-<a href="#">GitHub</a>
-</div>
-</div>
-</div>
+<div class="page-head"><h1>Tools</h1><p class="lede" data-en="Small, useful things for working with speech. Research scripts and other projects." data-ko="음성학 연구에 사용하는 스크립트와 직접 만든 도구를 공유합니다.">Small, useful things for working with speech. Research scripts and other projects.</p></div><div class="software-grid"><article class="software-card tool"><span class="code">Praat / Python</span><h3>phonetics_scripts</h3><p data-en="A collection of scripts for phonetics research, including TextGrid handling, acoustic measurements, and batch processing." data-ko="TextGrid 처리와 음향 측정 등 음성학 연구에서 반복하는 작업을 돕는 스크립트 모음입니다.">A collection of scripts for phonetics research, including TextGrid handling, acoustic measurements, and batch processing.</p><div class="card-links"><a class="small-link" href="https://github.com/byseon/phonetics_scripts" target="_blank" rel="noreferrer">GitHub ↗</a></div></article><article class="software-card tool"><span class="code">Python</span><h3>proficiency_judgment</h3><p data-en="Research code for automatic proficiency judgment of non-native speech." data-ko="비원어민의 발화를 바탕으로 말하기 숙련도를 자동 평가하는 연구 코드입니다.">Research code for automatic proficiency judgment of non-native speech.</p><div class="card-links"><a class="small-link" href="https://github.com/byseon/proficiency_judgment" target="_blank" rel="noreferrer">GitHub ↗</a></div></article><article class="software-card tool"><span class="code">Python</span><h3>diphone_probability</h3><p data-en="Scripts for analyzing diphone probability data in research on speech perception." data-ko="말소리 지각 연구에 사용하는 diphone 확률 분석 스크립트입니다.">Scripts for analyzing diphone probability data in research on speech perception.</p><div class="card-links"><a class="small-link" href="https://github.com/byseon/diphone_probability" target="_blank" rel="noreferrer">GitHub ↗</a></div></article><article class="software-card tool"><span class="code">C++</span><h3>automatic_speech_eval</h3><p data-en="Research tools for automatic evaluation of second-language speech." data-ko="제2언어 학습자의 발화를 자동으로 평가하는 연구 도구입니다.">Research tools for automatic evaluation of second-language speech.</p><div class="card-links"><a class="small-link" href="https://github.com/byseon/automatic_speech_eval" target="_blank" rel="noreferrer">GitHub ↗</a></div></article><article class="software-card tool"><span class="code">TypeScript / Claude Code</span><h3>claude-deliberate</h3><p data-en="Structured multi-agent discussions and Architecture Decision Records for Claude Code projects." data-ko="Claude Code에서 여러 에이전트가 토론하고, 아키텍처 결정과 그 근거를 기록할 수 있게 하는 도구입니다.">Structured multi-agent discussions and Architecture Decision Records for Claude Code projects.</p><div class="card-links"><a class="small-link" href="https://github.com/byseon/claude-deliberate" target="_blank" rel="noreferrer">GitHub ↗</a></div></article></div>
 
 
-
-</main> <!-- /main -->
+</main></div>
+<footer class="site-footer shell"><div>Seongjin Park<span data-en="A place for things worth keeping." data-ko="연구와 일상을 기록합니다.">A place for things worth keeping.</span></div><div class="links"><a href="https://github.com/byseon">GitHub ↗</a><a href="https://scholar.google.com/citations?user=-Bc2U_oAAAAJ&amp;hl=en">Scholar ↗</a><a href="./cv.html">CV</a><a href="./contact.html" data-en="Contact" data-ko="연락처">Contact</a></div></footer>
+<dialog id="photo-dialog" aria-label="Photograph viewer"><div class="dialog-toolbar"><span id="photo-position"></span><button type="button" id="close-photo" data-en="Close ×" data-ko="닫기 ×">Close ×</button></div><figure><span class="photo-frame"><img id="dialog-image" alt=""><span class="photo-mark" aria-hidden="true"></span></span></figure><div class="dialog-navigation"><button type="button" id="previous-photo" data-en="Previous" data-ko="이전">Previous</button><button type="button" id="next-photo" data-en="Next" data-ko="다음">Next</button></div></dialog>
+<script src="./assets/site.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    // Ensure there is a toggle, if there isn't float one in the top right
-    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-      const i = window.document.createElement("i");
-      i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
-    }
-    setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
+    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+    tabsets.forEach(function(tabset) {
+      const tabby = new Tabby('#' + tabset.id);
+    });
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -548,6 +145,11 @@ Python
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -561,7 +163,7 @@ Python
         },
         interactive: true,
         interactiveBorder: 10,
-        theme: 'quarto',
+        theme: 'light-border',
         placement: 'bottom-start',
       };
       if (contentFn) {
@@ -861,7 +463,6 @@ Python
     }
   });
   </script>
-</div> <!-- /content -->
 
 
 

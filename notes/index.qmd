@@ -1,8 +1,9 @@
 ---
 title: "Notes"
-listing:
-  contents: "*/index.qmd"
-  sort: "date desc"
-  type: default
-  categories: false
+toc: false
+body-classes: content-index
 ---
+
+```{=html}
+<div class="page-head"><h1>Notes</h1><p class="lede" data-en="Things I’m trying, reading, and thinking about. Some finished; some still taking shape." data-ko="읽은 논문과 작은 실험, 연구하면서 떠오른 생각을 기록합니다.">Things I’m trying, reading, and thinking about. Some finished; some still taking shape.</p></div><div class="filters js-only" hidden aria-label="Filter notes by language"><button type="button" data-note-language="All" aria-pressed="true"><span data-en="All languages" data-ko="전체">All languages</span></button><button type="button" data-note-language="en" aria-pressed="false"><span data-en="English" data-ko="English">English</span></button><button type="button" data-note-language="ko" aria-pressed="false"><span data-en="한국어" data-ko="한국어">한국어</span></button></div><div class="notes-layout"><a class="entry note-entry" href="/notes/2026-02-21-claude-deliberate/index.html" data-note-lang="en" lang="en"><div class="meta"><span class="tag">tools</span><span class="langtag">EN</span><time datetime="2026-02-21">2026-02-21</time></div><h3>New Tool: claude-deliberate</h3><p>A Claude Code plugin for structured multi-agent discussions and Architecture Decision Records.</p></a><a class="entry note-entry" href="/notes/2026-02-15-research-update/index.html" data-note-lang="en" lang="en"><div class="meta"><span class="tag">research</span><span class="langtag">EN</span><time datetime="2026-02-15">2026-02-15</time></div><h3>Research Update: Current Projects</h3><p>An overview of ongoing research projects in pronunciation assessment and speech technology.</p></a><a class="entry note-entry" href="/notes/2026-02-10-paper-summary/index.html" data-note-lang="en" lang="en"><div class="meta"><span class="tag">paper-summary</span><span class="langtag">EN</span><time datetime="2026-02-10">2026-02-10</time></div><h3>Paper Summary: Advances in Pronunciation Assessment</h3><p>Summary of recent developments in automated pronunciation assessment for language learners.</p></a><a class="entry note-entry" href="/notes/2026-02-05-tool-release/index.html" data-note-lang="en" lang="en"><div class="meta"><span class="tag">tools</span><span class="langtag">EN</span><time datetime="2026-02-05">2026-02-05</time></div><h3>Tool Release: Phonetics Scripts Collection</h3><p>Announcing the release of a curated collection of Praat and Python scripts for phonetics research.</p></a></div><p id="notes-empty" hidden role="status" data-en="No notes in this language yet." data-ko="선택한 언어로 쓴 글이 아직 없습니다.">No notes in this language yet.</p>
+```

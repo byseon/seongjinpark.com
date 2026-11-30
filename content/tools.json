@@ -1,0 +1,37 @@
+[
+  {
+    "name": "phonetics_scripts",
+    "language": "Praat / Python",
+    "description": "A collection of scripts for phonetics research, including TextGrid handling, acoustic measurements, and batch processing.",
+    "description_ko": "TextGrid 처리와 음향 측정 등 음성학 연구에서 반복하는 작업을 돕는 스크립트 모음입니다.",
+    "url": "https://github.com/byseon/phonetics_scripts"
+  },
+  {
+    "name": "proficiency_judgment",
+    "language": "Python",
+    "description": "Research code for automatic proficiency judgment of non-native speech.",
+    "description_ko": "비원어민의 발화를 바탕으로 말하기 숙련도를 자동 평가하는 연구 코드입니다.",
+    "url": "https://github.com/byseon/proficiency_judgment"
+  },
+  {
+    "name": "diphone_probability",
+    "language": "Python",
+    "description": "Scripts for analyzing diphone probability data in research on speech perception.",
+    "description_ko": "말소리 지각 연구에 사용하는 diphone 확률 분석 스크립트입니다.",
+    "url": "https://github.com/byseon/diphone_probability"
+  },
+  {
+    "name": "automatic_speech_eval",
+    "language": "C++",
+    "description": "Research tools for automatic evaluation of second-language speech.",
+    "description_ko": "제2언어 학습자의 발화를 자동으로 평가하는 연구 도구입니다.",
+    "url": "https://github.com/byseon/automatic_speech_eval"
+  },
+  {
+    "name": "claude-deliberate",
+    "language": "TypeScript / Claude Code",
+    "description": "Structured multi-agent discussions and Architecture Decision Records for Claude Code projects.",
+    "description_ko": "Claude Code에서 여러 에이전트가 토론하고, 아키텍처 결정과 그 근거를 기록할 수 있게 하는 도구입니다.",
+    "url": "https://github.com/byseon/claude-deliberate"
+  }
+]

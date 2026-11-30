@@ -3,6 +3,8 @@ title: "Research Update: Current Projects"
 date: "2026-02-15"
 description: "An overview of ongoing research projects in pronunciation assessment and speech technology."
 categories: [research]
+lang: en
+body-classes: note-page
 ---
 
 Our lab has been making steady progress on several fronts related to pronunciation assessment and speech technology. The primary focus this semester has been on refining our neural network architectures for automatic mispronunciation detection, with particular attention to how well these models generalize across different L1 backgrounds. Early results suggest that incorporating speaker-level acoustic features into the model input significantly improves detection accuracy for learners whose native language is typologically distant from English.

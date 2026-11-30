@@ -1,13 +1,9 @@
 ---
 title: "Contact"
-toc: false
+description: "Contact"
+body-classes: content-index
 ---
 
-I am always open to collaboration on research related to phonetics, speech technology, and educational applications of NLP. Feel free to reach out.
-
-**Email:** contact [at] seongjinpark.com
-
-You can also find me on:
-
-- [Google Scholar](https://scholar.google.com/citations?user=-Bc2U_oAAAAJ&hl=en)
-- [GitHub](https://github.com/byseon)
+```{=html}
+<div class="page-head"><h1>Contact</h1><p class="lede" data-en="Get in touch." data-ko="연락 주세요.">Get in touch.</p></div><div class="prose"><p data-en="I am always open to collaboration on research related to phonetics, speech technology, and educational applications of NLP. Feel free to reach out." data-ko="음성학과 음성 기술, 자연어 처리의 교육적 활용을 주제로 함께 연구할 기회를 찾고 있습니다. 협업 제안이나 궁금한 점이 있으시면 편하게 연락 주세요.">I am always open to collaboration on research related to phonetics, speech technology, and educational applications of NLP. Feel free to reach out.</p><p>contact [at] seongjinpark.com</p><div class="hero-links"><a href="https://scholar.google.com/citations?user=-Bc2U_oAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://github.com/byseon">GitHub ↗</a></div></div>
+```

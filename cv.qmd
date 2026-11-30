@@ -1,12 +1,9 @@
 ---
 title: "Curriculum Vitae"
-toc: false
+description: "Curriculum Vitae"
+body-classes: content-index
 ---
 
-My CV is available for download as a PDF.
-
-<div class="btn-row">
-<a href="cv/CV.pdf">Download CV (PDF)</a>
-</div>
-
-<p class="text-secondary">Last updated: February 2026</p>
+```{=html}
+<div class="page-head"><h1>Curriculum Vitae</h1><p class="lede" data-en="Research, education, and professional experience." data-ko="학력과 경력, 연구 활동을 정리했습니다.">Research, education, and professional experience.</p></div><div class="prose"><p data-en="My CV is available for download as a PDF." data-ko="자세한 이력은 아래 PDF에서 확인하실 수 있습니다.">My CV is available for download as a PDF.</p><a class="small-link" href="/cv/CV.pdf"><span data-en="Download CV (PDF)" data-ko="이력서 보기 (PDF)">Download CV (PDF)</span></a><p style="margin-top:25px;font-size:14px"><span data-en="Last updated: February 2026" data-ko="마지막 업데이트: 2026년 2월">Last updated: February 2026</span></p></div>
+```
