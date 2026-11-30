@@ -104,7 +104,7 @@ def render_photos(photos):
         content += f'<figure class="photo-item{wide}"><a class="photo-link" href="{url}" data-photo aria-label="Enlarge photograph: {alt}"><span class="photo-frame"><img src="{url}" srcset="assets/photos/{slug}-900.jpg {p["small_width"]}w, {url} {p["width"]}w" sizes="{sizes}" width="{p["width"]}" height="{p["height"]}" alt="{alt}" loading="{"eager" if index == 0 else "lazy"}" decoding="async"><span class="photo-mark{light}" aria-hidden="true"></span></span></a></figure>'
     if not photos:
         content += '<p class="photo-empty">' + bilingual('No photographs yet.', '아직 공개한 사진이 없습니다.') + '</p>'
-    content += '</div>'
+    content += '</div><div class="portfolio-signoff"><span>Photo / Seongjin Park</span><a href="/music.html">' + bilingual('Listen to the music', '음악도 들어보세요') + ' — Music ↗</a></div>'
     return '---\ntitle: "Photo"\ndescription: "A collection of light, colour, places and quiet moments. Photography by Seongjin Park."\nbody-classes: content-index\n---\n\n```{=html}\n' + content + '\n```\n'
 
 

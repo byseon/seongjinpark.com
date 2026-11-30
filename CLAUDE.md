@@ -12,7 +12,7 @@ Read README.md and maintenance/content-pipeline.md before editing content.
 - Keep legacy research/tools URLs (`publications.html`, `software.html`).
 - Quarto uses `theme: none`; ordinary CSS and shared includes own the layout.
 - Latin uses system fonts and Georgia; Hangul uses the approved self-hosted NanumSquareRound Regular/Bold. Keep its license with the font files. No external JavaScript dependencies.
-- Spotify loads only after the visitor selects the player button.
+- Music displays the Spotify artist player immediately, without an intermediate load button or autoplay.
 - Keep email obfuscated with `[at]`, without a mailto link.
 - Generated research/tools/note listings/Photo must be changed at their data source.
 - Preserve approved branding assets; do not substitute a similar font.

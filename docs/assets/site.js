@@ -111,14 +111,5 @@
   });
   $('#previous-photo')?.addEventListener('click', () => showPhoto(photoIndex - 1));
   $('#next-photo')?.addEventListener('click', () => showPhoto(photoIndex + 1));
-  $('#load-player')?.addEventListener('click', () => {
-    const iframe = document.createElement('iframe');
-    iframe.title = 'Spotify artist player: Jin & J';
-    iframe.src = 'https://open.spotify.com/embed/artist/01ThAJgM52ZkQaMF4Fe12Q?theme=0';
-    iframe.width = '100%'; iframe.height = '352'; iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-    iframe.loading = 'lazy'; iframe.allowFullscreen = true;
-    $('#embed-area').replaceChildren(iframe);
-    iframe.addEventListener('load', () => iframe.focus());
-  });
   applyLanguage();
 })();

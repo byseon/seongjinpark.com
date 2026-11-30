@@ -30,7 +30,7 @@ examples, and photo export instructions.
 | Tools and their display order | `content/tools.json` |
 | Photo selection and captions | `content/photos.json` |
 | Photo derivatives | `assets/photos/` |
-| Music introduction and Spotify artist | `music.qmd`, `assets/site.js` |
+| Music introduction and Spotify artist | `music.qmd` |
 | Bio, contact, CV page | `about.qmd`, `contact.qmd`, `cv.qmd` |
 | CV PDF | `cv/CV.pdf` |
 
@@ -48,7 +48,8 @@ translating authored notes or research titles. No CMS is required.
 and Georgia headings cover Latin text. Korean uses self-hosted NanumSquareRound
 Regular/Bold with its license in `assets/fonts/nanum-square-round/`; no remote
 font requests are needed. `assets/site.js` implements theme,
-interface language, filters, photo dialog, and the click-to-load Spotify player.
+interface language, filters, and the photo dialog. Music embeds the Spotify artist
+player directly, without an intermediate load button or autoplay.
 
 The approved Claude C-design assets are in `assets/branding/seon/`: six SVG and
 six PNG exports (logo/watermark × navy/white/black). The photo overlay uses the
