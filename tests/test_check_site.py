@@ -80,6 +80,40 @@ class StaticAuditTests(unittest.TestCase):
             (output / 'sitemap.xml').write_text('')
             self.assertEqual(mod.audit(root), ([], 1, 0))
 
+    def test_css_versions_follow_content_and_preserve_nested_links(self):
+        import hashlib
+        from prune_drafts import version_stylesheets
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            output = root / 'docs'
+            nested = output / 'notes/index.html'
+            nested.parent.mkdir(parents=True)
+            light = output / 'styles.css'
+            dark = output / 'styles-dark.css'
+            light.write_text('body{color:black}')
+            dark.write_text('body{color:white}')
+            home = output / 'index.html'
+            home.write_text('<link rel="stylesheet" href="styles.css?v=old"><link rel="stylesheet" href="/styles-dark.css">')
+            nested.write_text('<link href="../styles.css?mode=screen&amp;v=stale#theme" rel="stylesheet"><link rel="stylesheet" href="https://example.com/styles.css"><a href="../styles.css">Download</a><link rel="stylesheet" href="../other.css">')
+            light_hash = hashlib.sha256(light.read_bytes()).hexdigest()[:12]
+            dark_hash = hashlib.sha256(dark.read_bytes()).hexdigest()[:12]
+            self.assertEqual(len(version_stylesheets(root)), 2)
+            self.assertIn(f'href="styles.css?v={light_hash}"', home.read_text())
+            self.assertIn(f'href="/styles-dark.css?v={dark_hash}"', home.read_text())
+            self.assertIn(f'../styles.css?mode=screen&amp;v={light_hash}#theme', nested.read_text())
+            self.assertIn('href="https://example.com/styles.css"', nested.read_text())
+            self.assertIn('<a href="../styles.css">', nested.read_text())
+            self.assertIn('href="../other.css"', nested.read_text())
+            self.assertEqual(version_stylesheets(root), [])
+            light.write_text('body{color:navy}')
+            updated_hash = hashlib.sha256(light.read_bytes()).hexdigest()[:12]
+            self.assertNotEqual(light_hash, updated_hash)
+            self.assertEqual(len(version_stylesheets(root)), 2)
+            self.assertNotIn(light_hash, home.read_text())
+            self.assertIn(updated_hash, nested.read_text())
+            self.assertIn(dark_hash, home.read_text())
+            self.assertEqual(version_stylesheets(root), [])
+
     def test_local_parent_escape_is_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

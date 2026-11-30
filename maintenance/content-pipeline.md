@@ -132,3 +132,8 @@ The static audit rejects leftover draft output or sitemap links. Remove the
 draft flag only when the owner wants that specific note published. If no notes
 are published, the home page omits the recent-notes section and Notes shows a
 short empty state. The recent-notes include owns the entire home work section.
+
+The same post-render hook adds a content-hash `v` query to local `styles.css`
+and `styles-dark.css` stylesheet links. The filenames stay unchanged; the
+version changes only when the CSS bytes change, so returning browsers load
+updated typography and layout without a manual cache reset.
