@@ -56,6 +56,30 @@ class StaticAuditTests(unittest.TestCase):
         self.assertEqual(parser.note_links[0]['text'], 'Real titleSummary')
         self.assertEqual(parser.note_links[1]['text'], '')
 
+    def test_audit_rejects_draft_outputs_and_sitemap_but_accepts_clean_empty_site(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / 'publications.yml').write_text('[]')
+            (root / 'index.qmd').write_text('Home')
+            draft = root / 'notes/unconfirmed/index.qmd'
+            draft.parent.mkdir(parents=True)
+            draft.write_text('---\ntitle: Unconfirmed\ndate: 2026-11-29\ndraft: true\n---\nOriginal body\n')
+            output = root / 'docs'
+            (output / 'notes/unconfirmed').mkdir(parents=True)
+            (output / 'index.html').write_text('<h1>Home</h1>')
+            (output / 'notes/unconfirmed/index.html').write_text('<h1>Unconfirmed</h1>')
+            (output / 'notes/unconfirmed/index.qmd').write_text(draft.read_text())
+            (output / 'sitemap.xml').write_text('<url>https://example.com/notes/unconfirmed/index.html</url>')
+            issues, _, _ = mod.audit(root)
+            self.assertEqual(len(issues), 3)
+            self.assertTrue(any('sitemap' in issue for issue in issues))
+            from prune_drafts import prune
+            self.assertEqual(len(prune(root)), 2)
+            self.assertEqual(prune(root), [])
+            self.assertIn('Original body', draft.read_text())
+            (output / 'sitemap.xml').write_text('')
+            self.assertEqual(mod.audit(root), ([], 1, 0))
+
     def test_local_parent_escape_is_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

@@ -11,7 +11,7 @@ Read README.md and maintenance/content-pipeline.md before editing content.
 - Notes may be English or Korean independently of the UI language.
 - Keep legacy research/tools URLs (`publications.html`, `software.html`).
 - Quarto uses `theme: none`; ordinary CSS and shared includes own the layout.
-- Local system fonts only; no external JavaScript dependencies.
+- Latin uses system fonts and Georgia; Hangul uses the approved self-hosted NanumSquareRound Regular/Bold. Keep its license with the font files. No external JavaScript dependencies.
 - Spotify loads only after the visitor selects the player button.
 - Keep email obfuscated with `[at]`, without a mailto link.
 - Generated research/tools/note listings/Photo must be changed at their data source.

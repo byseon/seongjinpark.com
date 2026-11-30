@@ -5,6 +5,7 @@ description: "A Claude Code plugin for structured multi-agent discussions and Ar
 categories: [tools]
 lang: en
 body-classes: note-page
+draft: true
 ---
 
 I released [claude-deliberate](https://github.com/byseon/claude-deliberate), a plugin for Claude Code that adds structured multi-agent discussions and Architecture Decision Records (ADRs) to any project.

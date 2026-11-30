@@ -45,7 +45,9 @@ translating authored notes or research titles. No CMS is required.
 `includes/header.html` and `includes/footer.html` provide the shared shell.
 `theme: none` in `_quarto.yml` intentionally disables Bootstrap styling;
 `styles.css` and `styles-dark.css` are ordinary CSS. System sans-serif body text
-and Georgia headings need no remote fonts. `assets/site.js` implements theme,
+and Georgia headings cover Latin text. Korean uses self-hosted NanumSquareRound
+Regular/Bold with its license in `assets/fonts/nanum-square-round/`; no remote
+font requests are needed. `assets/site.js` implements theme,
 interface language, filters, photo dialog, and the click-to-load Spotify player.
 
 The approved Claude C-design assets are in `assets/branding/seon/`: six SVG and

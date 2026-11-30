@@ -10,6 +10,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from build_content import draft_note_paths, read_notes
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 
 
@@ -110,8 +112,17 @@ def inspect_page(page, output):
 
 def audit(root=ROOT):
     output = root / 'docs'
-    expected = sorted([p.relative_to(root).with_suffix('.html') for p in root.glob('*.qmd')] + [p.relative_to(root).with_suffix('.html') for p in (root / 'notes').rglob('*.qmd')])
+    drafts = draft_note_paths(root)
+    expected = sorted([p.relative_to(root).with_suffix('.html') for p in root.glob('*.qmd')] + [p.relative_to(root).with_suffix('.html') for p in (root / 'notes').rglob('*.qmd') if p not in drafts])
     issues = []
+    sitemap = (output / 'sitemap.xml').read_text() if (output / 'sitemap.xml').exists() else ''
+    for source in drafts:
+        relative = source.relative_to(root)
+        for suffix in ('.html', '.qmd'):
+            if (output / relative.with_suffix(suffix)).exists():
+                issues.append(f'Draft output must not be public: {relative.with_suffix(suffix)}')
+        if relative.with_suffix('.html').as_posix() in sitemap:
+            issues.append(f'Draft URL remains in sitemap: {relative}')
     parsed = {}
     for relative in expected:
         path = output / relative
@@ -123,8 +134,9 @@ def audit(root=ROOT):
     home = parsed.get('index.html')
     if home is not None:
         nonempty_notes = [link for link in home.note_links if link['text'].strip()]
-        if len(home.note_links) != 3 or len(nonempty_notes) != 3:
-            issues.append(f'index.html: expected exactly 3 nonempty recent-note links, found {len(home.note_links)} links ({len(nonempty_notes)} nonempty)')
+        note_count = min(3, len(read_notes(root)))
+        if len(home.note_links) != note_count or len(nonempty_notes) != note_count:
+            issues.append(f'index.html: expected exactly {note_count} nonempty recent-note links, found {len(home.note_links)} links ({len(nonempty_notes)} nonempty)')
     research = parsed.get('publications.html')
     records = json.loads((root / 'publications.yml').read_text())
     if research is not None:

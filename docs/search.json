@@ -14,20 +14,6 @@
     "text": "SEONGJIN PARK / SELECTED PHOTOGRAPHSPhotoLight, colour, and the things that make me look twice.Selected photographs / 8 photographsClick a photograph to view"
   },
   {
-    "objectID": "notes/2026-02-21-claude-deliberate/index.html",
-    "href": "notes/2026-02-21-claude-deliberate/index.html",
-    "title": "New Tool: claude-deliberate",
-    "section": "",
-    "text": "2026-02-21\n\n\n\nI released claude-deliberate, a plugin for Claude Code that adds structured multi-agent discussions and Architecture Decision Records (ADRs) to any project.\nThe idea is simple: before making an architectural decision, have AI agents argue for, against, and synthesize a middle ground — then record the outcome as an ADR. Everything is stored as markdown files in git, so decisions are versioned, searchable, and reviewable alongside the code they affect.\nThe plugin has three commands:\n\n/deliberate:ideate — explores a vague idea through focused questions, surfacing tradeoffs and sharpening it into a clear question\n/deliberate:discuss — runs a structured debate between agents and produces an ADR with rationale and tradeoffs\n/deliberate:continue — resumes the latest thread to add positions, reopen a decision, or start a follow-up\n\nWhen no project-specific agents are configured, four built-in agents activate automatically: a Moderator who facilitates, an Advocate who argues for, a Critic who argues against, and a Synthesizer who finds middle ground. Projects that already have agents defined in .claude/agents/ get those picked up automatically.\nThe tool grew out of work I did on Soulcraft, where I found that the discussion and decision-recording features were the most broadly useful parts — applicable to any project, not just the specific team setup they were originally built for. Deliberate extracts and focuses that functionality into a standalone plugin.\nThere is also an optional Next.js dashboard for teams who want a real-time visual view of discussions and decisions, though the core plugin works entirely without it.\nThe repository is available on GitHub under the MIT license."
-  },
-  {
-    "objectID": "notes/2026-02-10-paper-summary/index.html",
-    "href": "notes/2026-02-10-paper-summary/index.html",
-    "title": "Paper Summary: Advances in Pronunciation Assessment",
-    "section": "",
-    "text": "2026-02-10\n\n\n\nA number of recent papers have pushed the state of the art in automated pronunciation assessment, and it is worth taking stock of where the field stands. One notable trend is the shift from hand-crafted acoustic features toward end-to-end neural approaches that learn representations directly from raw audio. Several groups have reported improvements using self-supervised speech models as feature extractors, fine-tuned on relatively small amounts of labeled pronunciation data.\nAnother area of active development is the use of large language models to provide more nuanced feedback to learners. Rather than simply assigning a numerical score, these systems attempt to generate natural-language explanations of specific pronunciation errors, including suggestions for improvement. While the quality of such feedback is still uneven, the approach holds promise for making automated assessment tools more pedagogically useful.\nFinally, there has been renewed interest in the fairness and equity dimensions of pronunciation scoring. Researchers have begun to systematically evaluate whether existing systems penalize speakers of certain dialects or L1 backgrounds more heavily than others, and several mitigation strategies have been proposed. This is a critical issue for the deployment of pronunciation assessment tools in high-stakes contexts such as language certification exams."
-  },
-  {
     "objectID": "music.html",
     "href": "music.html",
     "title": "Music",
@@ -60,28 +46,14 @@
     "href": "index.html",
     "title": "Seongjin Park",
     "section": "",
-    "text": "Phonetics, speech technology & things in betweenListening closely.Making things.I study human speech and build tools to explore it. This is a space for research notes, experiments, and everyday observations.A little about meExplore my researchAway from the screenFrom the notebookAll notes ↗\ntoolsEN2026-02-21New Tool: claude-deliberateA Claude Code plugin for structured multi-agent discussions and Architecture Decision Records.researchEN2026-02-15Research Update: Current ProjectsAn overview of ongoing research projects in pronunciation assessment and speech technology.paper-summaryEN2026-02-10Paper Summary: Advances in Pronunciation AssessmentSummary of recent developments in automated pronunciation assessment for language learners.\nThings I buildAll tools ↗\n\nPraat / Python\n\nphonetics_scripts\n\n\nA collection of scripts for phonetics research, including TextGrid handling, acoustic measurements, and batch processing.\n\n\nGitHub ↗\n\n\n\nPython\n\nproficiency_judgment\n\n\nResearch code for automatic proficiency judgment of non-native speech.\n\n\nGitHub ↗\n\n\nEveryday lifePhotoA few moments, held still.MusicMusic journal"
-  },
-  {
-    "objectID": "notes/2026-02-05-tool-release/index.html",
-    "href": "notes/2026-02-05-tool-release/index.html",
-    "title": "Tool Release: Phonetics Scripts Collection",
-    "section": "",
-    "text": "2026-02-05\n\n\n\nI am happy to announce the public release of a curated collection of Praat and Python scripts that I have developed and refined over the past several years for use in phonetics research. The collection covers a range of common tasks including formant extraction, pitch tracking, vowel space analysis, and voice onset time measurement. Each script is documented with usage instructions and example data.\nThe motivation for releasing these scripts is straightforward: many of the tasks involved in acoustic phonetics research are repetitive and error-prone when done manually, yet the existing tooling is often fragmented across personal lab repositories and scattered documentation. By bringing these scripts together in a single well-organized repository, I hope to save other researchers time and reduce the barrier to entry for students who are just beginning to work with acoustic data.\nThe repository is available on GitHub under a permissive open-source license. Contributions and bug reports are welcome. I plan to continue adding scripts as new analysis needs arise in my own research, and I encourage others in the community to submit pull requests with their own tools and improvements."
-  },
-  {
-    "objectID": "notes/2026-02-15-research-update/index.html",
-    "href": "notes/2026-02-15-research-update/index.html",
-    "title": "Research Update: Current Projects",
-    "section": "",
-    "text": "2026-02-15\n\n\n\nOur lab has been making steady progress on several fronts related to pronunciation assessment and speech technology. The primary focus this semester has been on refining our neural network architectures for automatic mispronunciation detection, with particular attention to how well these models generalize across different L1 backgrounds. Early results suggest that incorporating speaker-level acoustic features into the model input significantly improves detection accuracy for learners whose native language is typologically distant from English.\nIn parallel, we have been expanding our dataset of annotated L2 speech recordings. The new data includes speakers from eight additional language backgrounds, bringing the total to over twenty L1 groups represented in the corpus. Careful attention has been paid to balancing proficiency levels within each group, which should help us avoid the biases that affected earlier versions of our evaluation pipeline.\nLooking ahead, we plan to investigate the integration of prosodic features into our assessment framework. While segmental accuracy remains the backbone of most pronunciation scoring systems, there is growing evidence that suprasegmental factors such as stress placement, rhythm, and intonation play an important role in perceived proficiency. We expect to have preliminary results from this line of work by the end of the spring semester."
+    "text": "Phonetics, speech technology & things in betweenListening closely.Making things.I study human speech and build tools to explore it. This is a space for research notes, experiments, and everyday observations.A little about meExplore my researchAway from the screen\nThings I buildAll tools ↗Praat / Pythonphonetics_scriptsA collection of scripts for phonetics research, including TextGrid handling, acoustic measurements, and batch processing.GitHub ↗Pythonproficiency_judgmentResearch code for automatic proficiency judgment of non-native speech.GitHub ↗\nEveryday lifePhotoA few moments, held still.MusicMusic journal"
   },
   {
     "objectID": "notes/index.html",
     "href": "notes/index.html",
     "title": "Notes",
     "section": "",
-    "text": "NotesThings I’m trying, reading, and thinking about. Some finished; some still taking shape.All languagesEnglish한국어toolsEN2026-02-21New Tool: claude-deliberateA Claude Code plugin for structured multi-agent discussions and Architecture Decision Records.researchEN2026-02-15Research Update: Current ProjectsAn overview of ongoing research projects in pronunciation assessment and speech technology.paper-summaryEN2026-02-10Paper Summary: Advances in Pronunciation AssessmentSummary of recent developments in automated pronunciation assessment for language learners.toolsEN2026-02-05Tool Release: Phonetics Scripts CollectionAnnouncing the release of a curated collection of Praat and Python scripts for phonetics research.No notes in this language yet."
+    "text": "NotesThings I’m trying, reading, and thinking about. Some finished; some still taking shape.No notes published yet."
   },
   {
     "objectID": "publications.html",

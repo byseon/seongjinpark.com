@@ -5,6 +5,7 @@ description: "Announcing the release of a curated collection of Praat and Python
 categories: [tools]
 lang: en
 body-classes: note-page
+draft: true
 ---
 
 I am happy to announce the public release of a curated collection of Praat and Python scripts that I have developed and refined over the past several years for use in phonetics research. The collection covers a range of common tasks including formant extraction, pitch tracking, vowel space analysis, and voice onset time measurement. Each script is documented with usage instructions and example data.

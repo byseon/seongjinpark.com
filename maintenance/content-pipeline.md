@@ -118,3 +118,17 @@ After rendering, run `python3 scripts/check_site.py`. This audits every source
 page's output, local `href`/`src`/`srcset` targets (including nested paths), page
 headings, the research record inventory, and leftover prototype copy or Quarto
 shortcodes. It performs no network requests.
+
+## Withheld notes
+
+The four pre-existing February 2026 notes are marked `draft: true` because the
+owner has not confirmed them as personally authored. Their bodies remain intact
+for review. Do not publish them automatically or turn them into sample posts.
+
+`draft: true` excludes a note from all generated listings. Quarto uses
+`draft-mode: gone` to omit it from the sitemap, and the post-render
+`prune_drafts.py` hook removes its rendered HTML and any copied QMD source.
+The static audit rejects leftover draft output or sitemap links. Remove the
+draft flag only when the owner wants that specific note published. If no notes
+are published, the home page omits the recent-notes section and Notes shows a
+short empty state. The recent-notes include owns the entire home work section.

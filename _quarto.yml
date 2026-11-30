@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: docs
   pre-render: python3 scripts/build_content.py
+  post-render: python3 scripts/prune_drafts.py
   render:
     - "*.qmd"
     - "notes/"
@@ -12,6 +13,7 @@ project:
     - assets/
     - cv/CV.pdf
 website:
+  draft-mode: gone
   title: "Seongjin Park"
   description: "Phonetics, speech technology, research tools, notes, music, and photography."
   site-url: https://seongjinpark.com

@@ -99,6 +99,26 @@ description: >-
             with self.assertRaisesRegex(ValueError, 'lang must be'):
                 mod.read_notes(root)
 
+    def test_empty_notes_page_is_visible_without_javascript_or_filters(self):
+        page = mod.render_notes([])
+        self.assertIn('No notes published yet.', page)
+        self.assertIn('아직 공개한 글이 없습니다.', page)
+        self.assertNotIn('data-note-language', page)
+        self.assertNotIn('hidden', page)
+
+    def test_home_omits_recent_section_until_notes_exist(self):
+        tools = json.loads((ROOT / 'content/tools.json').read_text())
+        empty = mod.render_home_work([], tools)
+        self.assertNotIn('From the notebook', empty)
+        self.assertNotIn('/notes/', empty)
+        self.assertIn('class="software-grid"', empty)
+        self.assertEqual(empty.count('class="software-card tool"'), 2)
+        notes = [dict(title='Verified note', date='2026-11-29', lang='en', url='/notes/verified/index.html')]
+        published = mod.render_home_work(notes, tools)
+        self.assertIn('From the notebook', published)
+        self.assertEqual(published.count('class="entry note-entry"'), 1)
+        self.assertIn('Verified note', published)
+
     def test_tool_cards_escape_copy_and_validate_link(self):
         tool = dict(name='<Example>', language='Python', description='A & B', description_ko='테스트', url='https://example.com')
         output = mod.tool_card(tool)
@@ -111,7 +131,9 @@ description: >-
     def test_all_generated_page_links_and_source_content_are_real(self):
         mod.build(ROOT)
         notes = mod.read_notes(ROOT)
-        self.assertEqual(len(notes), 4)
+        published_urls = {note['url'] for note in notes}
+        for draft in mod.draft_note_paths(ROOT):
+            self.assertNotIn('/' + draft.relative_to(ROOT).with_suffix('.html').as_posix(), published_urls)
         notes_page = (ROOT / 'notes/index.qmd').read_text()
         for note in notes:
             self.assertIn(note['url'], notes_page)

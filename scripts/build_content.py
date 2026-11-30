@@ -105,6 +105,12 @@ def read_publications(path):
     return sorted(records, key=lambda p: p['year'], reverse=True)
 
 
+def draft_note_paths(root):
+    """Source paths explicitly withheld from the published website."""
+    return [path for path in sorted((root / 'notes').glob('*/index.qmd'))
+            if parse_frontmatter(path.read_text())[0].get('draft') is True]
+
+
 def read_notes(root):
     notes = []
     for path in sorted((root / 'notes').glob('*/index.qmd')):
@@ -171,6 +177,9 @@ def note_entry(note):
 
 def render_notes(notes):
     result = page_head('Notes', 'Things I’m trying, reading, and thinking about. Some finished; some still taking shape.', '읽은 논문과 작은 실험, 연구하면서 떠오른 생각을 기록합니다.')
+    if not notes:
+        result += bilingual('No notes published yet.', '아직 공개한 글이 없습니다.', 'p', ' id="notes-empty" role="status"')
+        return page('Notes', result)
     result += '<div class="filters js-only" hidden aria-label="Filter notes by language">'
     for lang, en, ko in [('All', 'All languages', '전체'), ('en', 'English', 'English'), ('ko', '한국어', '한국어')]:
         result += f'<button type="button" data-note-language="{lang}" aria-pressed="{str(lang == "All").lower()}">' + bilingual(en, ko) + '</button>'
@@ -187,6 +196,17 @@ def render_tools(tools):
     return page('Tools', page_head('Tools', 'Small, useful things for working with speech. Research scripts and other projects.', '음성학 연구에 사용하는 스크립트와 직접 만든 도구를 공유합니다.') + '<div class="software-grid">' + ''.join(tool_card(t) for t in tools) + '</div>')
 
 
+def render_home_work(notes, tools):
+    tools_head = '<div class="section-head"><h2>' + bilingual('Things I build', '만든 도구') + '</h2><a href="/software.html">' + bilingual('All tools', '도구 전체 보기') + ' ↗</a></div>'
+    cards = ''.join(tool_card(t) for t in tools[:2])
+    if notes:
+        notes_head = '<div class="section-head"><h2>' + bilingual('From the notebook', '최근 글') + '</h2><a href="/notes/index.html">' + bilingual('All notes', '글 전체 보기') + ' ↗</a></div>'
+        content = '<section class="work-grid"><div>' + notes_head + '<div class="recent-note-list">' + ''.join(note_entry(n) for n in notes[:3]) + '</div></div><aside>' + tools_head + cards + '</aside></section>'
+    else:
+        content = '<section class="featured-work">' + tools_head + '<div class="software-grid">' + cards + '</div></section>'
+    return '```{=html}\n' + content + '\n```\n'
+
+
 def build(root=ROOT):
     records = read_publications(root / 'publications.yml')
     notes = read_notes(root)
@@ -197,7 +217,7 @@ def build(root=ROOT):
         'publications.qmd': render_research(records),
         'software.qmd': render_tools(tools),
         'notes/index.qmd': render_notes(notes),
-        'includes/recent-notes.html': '```{=html}\n<div class="recent-note-list">' + ''.join(note_entry(n) for n in notes[:3]) + '</div>\n```\n',
+        'includes/recent-notes.html': render_home_work(notes, tools),
         'includes/featured-tools.html': ''.join(tool_card(t) for t in tools[:2]),
     }
     for path, text in outputs.items():

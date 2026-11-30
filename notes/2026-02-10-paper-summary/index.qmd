@@ -5,6 +5,7 @@ description: "Summary of recent developments in automated pronunciation assessme
 categories: [paper-summary]
 lang: en
 body-classes: note-page
+draft: true
 ---
 
 A number of recent papers have pushed the state of the art in automated pronunciation assessment, and it is worth taking stock of where the field stands. One notable trend is the shift from hand-crafted acoustic features toward end-to-end neural approaches that learn representations directly from raw audio. Several groups have reported improvements using self-supervised speech models as feature extractors, fine-tuned on relatively small amounts of labeled pronunciation data.
