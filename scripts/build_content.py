@@ -172,7 +172,7 @@ def render_patents(patents):
         date_ko = f'{issued.year}년 {issued.month}월 {issued.day}일'
         content += f'<article class="entry pub-entry" data-patent="{escape(patent["id"])}"><div class="meta"><span class="tag">{escape(patent["number"])}</span></div>'
         content += f'<h3 class="pub-title"><a href="{https_url(patent["uspto_url"])}" target="_blank" rel="noreferrer">{escape(patent["title"])}</a></h3>'
-        content += '<p class="pub-authors">' + bilingual('Inventors', '발명자') + ': ' + ' · '.join(escape(name) for name in patent['inventors']) + '</p>'
+        content += '<p class="pub-authors">' + bilingual('Inventors', '발명자') + ': ' + ' · '.join(f'<strong>{escape(name)}</strong>' if name == 'Seongjin Park' else escape(name) for name in patent['inventors']) + '</p>'
         content += '<p class="pub-venue">' + bilingual('Assignee', '특허권자') + ': ' + escape(patent['assignee']) + '</p>'
         content += '<p class="pub-venue">' + bilingual(f'Issued {date_en}', f'등록일 {date_ko}', 'time', f' datetime="{escape(patent["issued"])}"') + '</p><div class="pub-links">'
         for key, label in [('uspto_url', 'USPTO'), ('justia_url', 'Justia')]:
