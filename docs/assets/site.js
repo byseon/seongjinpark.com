@@ -37,6 +37,14 @@
     all('[data-placeholder-en]').forEach(el => { el.lang = language; el.placeholder = language === 'en' ? el.dataset.placeholderEn : el.dataset.placeholderKo; });
     $('#language').textContent = language === 'en' ? 'KO' : 'EN';
     $('#language').setAttribute('aria-label', language === 'en' ? 'Switch interface to Korean' : 'Switch interface to English');
+    all('.note-translation').forEach(section => {
+      section.hidden = section.lang !== language;
+      if (!section.hidden) {
+        main.lang = language;
+        main.querySelector('h1').textContent = section.dataset.noteTitle;
+        document.title = section.dataset.noteTitle + ' – Seongjin Park';
+      }
+    });
     updateResearch();
   }
   $('#language')?.addEventListener('click', () => { language = language === 'en' ? 'ko' : 'en'; save('seon-language', language); applyLanguage(); });
@@ -54,7 +62,7 @@
   }));
   all('[data-note-language]').forEach(button => button.addEventListener('click', () => {
     all('[data-note-language]').forEach(el => el.setAttribute('aria-pressed', String(el === button)));
-    all('.note-entry').forEach(el => { el.hidden = button.dataset.noteLanguage !== 'All' && el.dataset.noteLang !== button.dataset.noteLanguage; });
+    all('.note-entry').forEach(el => { el.hidden = button.dataset.noteLanguage !== 'All' && !el.dataset.noteLang.split(' ').includes(button.dataset.noteLanguage); });
     $('#notes-empty').hidden = Boolean($('.note-entry:not([hidden])'));
   }));
   // Read just the lower-right signature region; no image data leaves this page.

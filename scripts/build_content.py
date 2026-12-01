@@ -213,7 +213,13 @@ def render_research(records, patents=()):
 
 def note_entry(note):
     categories = ' / '.join(note.get('categories', []))
-    return f'<a class="entry note-entry" href="{escape(note["url"])}" data-note-lang="{escape(note["lang"])}" lang="{escape(note["lang"])}"><div class="meta"><span class="tag">{escape(categories)}</span><span class="langtag">{escape(note["lang"].upper())}</span><time datetime="{escape(note["date"])}">{escape(note["date"])}</time></div><h3>{escape(note["title"])}</h3><p>{escape(note.get("description", ""))}</p></a>'
+    title = escape(note["title"])
+    languages = note["lang"]
+    badge = languages.upper()
+    if note.get("title_ko"):
+        title = bilingual(note["title"], note["title_ko"])
+        languages, badge = "en ko", "EN / KO"
+    return f'<a class="entry note-entry" href="{escape(note["url"])}" data-note-lang="{escape(languages)}" lang="{escape(note["lang"])}"><div class="meta"><span class="tag">{escape(categories)}</span><span class="langtag">{escape(badge)}</span><time datetime="{escape(note["date"])}">{escape(note["date"])}</time></div><h3>{title}</h3><p>{escape(note.get("description", ""))}</p></a>'
 
 
 def render_notes(notes):

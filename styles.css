@@ -14,3 +14,12 @@ h1,h2,h3{color:var(--ink)}h1{font:normal clamp(46px,5.2vw,72px)/1.07 var(--serif
 .featured-work{padding:30px 0 65px}
 
 .patent-section{margin-bottom:54px;max-width:960px}
+
+.note-translation blockquote {
+  margin: 2rem auto;
+  max-width: 32em;
+  text-align: center;
+  font: italic 1.25em/1.6 var(--serif);
+}
+.note-translation blockquote p { margin: 0; }
+.note-translation img { display: block; max-width: 100%; height: auto; margin: 2rem auto; }

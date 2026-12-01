@@ -33,5 +33,12 @@
     "description": "Structured multi-agent discussions and Architecture Decision Records for Claude Code projects.",
     "description_ko": "Claude Code에서 여러 에이전트가 토론하고, 아키텍처 결정과 그 근거를 기록할 수 있게 하는 도구입니다.",
     "url": "https://github.com/byseon/claude-deliberate"
+  },
+  {
+    "name": "kaldi-rust",
+    "language": "Rust / Python",
+    "description": "Rust implementations of Kaldi speech tools, including forced alignment with Montreal Forced Aligner.",
+    "description_ko": "Kaldi 음성 처리 도구를 Rust로 옮긴 프로젝트입니다. Montreal Forced Aligner와 연동해 단어와 음소를 정렬합니다.",
+    "url": "https://github.com/byseon/kaldi-rust"
   }
 ]
