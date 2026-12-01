@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -187,9 +188,7 @@ description: >-
             self.assertNotIn('Sample entry', text)
             self.assertNotIn('href="#"', text)
         featured = (ROOT / 'includes/featured-tools.html').read_text()
-        self.assertIn('phonetics_scripts', featured)
-        self.assertIn('proficiency_judgment', featured)
-        self.assertNotIn('claude-deliberate', featured)
+        self.assertEqual(re.findall(r'<h3>(.*?)</h3>', featured), ['kaldi-rust', 'claude-deliberate'])
 
 if __name__ == '__main__':
     unittest.main()

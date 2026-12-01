@@ -4,7 +4,7 @@
     "href": "software.html",
     "title": "Tools",
     "section": "",
-    "text": "ToolsSmall, useful things for working with speech. Research scripts and other projects.Praat / Pythonphonetics_scriptsA collection of scripts for phonetics research, including TextGrid handling, acoustic measurements, and batch processing.GitHub ↗Pythonproficiency_judgmentResearch code for automatic proficiency judgment of non-native speech.GitHub ↗Pythondiphone_probabilityScripts for analyzing diphone probability data in research on speech perception.GitHub ↗C++automatic_speech_evalResearch tools for automatic evaluation of second-language speech.GitHub ↗TypeScript / Claude Codeclaude-deliberateStructured multi-agent discussions and Architecture Decision Records for Claude Code projects.GitHub ↗Rust / Pythonkaldi-rustRust implementations of Kaldi speech tools, including forced alignment with Montreal Forced Aligner.GitHub ↗"
+    "text": "ToolsSmall, useful things for working with speech. Research scripts and other projects.Rust / Pythonkaldi-rustRust implementations of Kaldi speech tools, including forced alignment with Montreal Forced Aligner.GitHub ↗TypeScript / Claude Codeclaude-deliberateStructured multi-agent discussions and Architecture Decision Records for Claude Code projects.GitHub ↗Praat / Pythonphonetics_scriptsA collection of scripts for phonetics research, including TextGrid handling, acoustic measurements, and batch processing.GitHub ↗Pythonproficiency_judgmentResearch code for automatic proficiency judgment of non-native speech.GitHub ↗Pythondiphone_probabilityScripts for analyzing diphone probability data in research on speech perception.GitHub ↗C++automatic_speech_evalResearch tools for automatic evaluation of second-language speech.GitHub ↗"
   },
   {
     "objectID": "photo.html",
@@ -25,7 +25,7 @@
     "href": "index.html",
     "title": "Seongjin Park",
     "section": "",
-    "text": "Phonetics, speech technology & things in betweenListening closely.Making things.I study human speech and build tools to explore it. This is a space for research notes, experiments, and everyday observations.A little about meExplore my researchAway from the screen\nFrom the notebookAll notes ↗Kaldi / MFA / RustEN / KO2026-11-30I Went Back to Kaldi and Started Porting It to Rust [1]Things I buildAll tools ↗Praat / Pythonphonetics_scriptsA collection of scripts for phonetics research, including TextGrid handling, acoustic measurements, and batch processing.GitHub ↗Pythonproficiency_judgmentResearch code for automatic proficiency judgment of non-native speech.GitHub ↗\nEveryday lifePhotoA few moments, held still.MusicMusic journal"
+    "text": "Phonetics, speech technology & things in betweenListening closely.Making things.I study human speech and build tools to explore it. This is a space for research notes, experiments, and everyday observations.A little about meExplore my researchAway from the screen\nFrom the notebookAll notes ↗Kaldi / MFA / RustEN / KO2026-11-30I Went Back to Kaldi and Started Porting It to Rust [1]Things I buildAll tools ↗Rust / Pythonkaldi-rustRust implementations of Kaldi speech tools, including forced alignment with Montreal Forced Aligner.GitHub ↗TypeScript / Claude Codeclaude-deliberateStructured multi-agent discussions and Architecture Decision Records for Claude Code projects.GitHub ↗\nEveryday lifePhotoA few moments, held still.MusicMusic journal"
   },
   {
     "objectID": "contact.html",
