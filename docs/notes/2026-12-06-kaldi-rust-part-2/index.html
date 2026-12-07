@@ -115,11 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>A close-up of 3.92–4.00 s in the same recording. Each decoder has a word row with its phones underneath. The ticks are 10 ms apart.</figcaption>
 </figure>
 </div>
-<p>The first difference was at frame 396, which puts us 3.96 seconds into the recording. For the next ten milliseconds, C++ was still on the /aɪ/ at the end of <em>by</em>. Rust had already moved on to the /eɪ/ at the start of <em>eighth</em>.</p>
-<blockquote>
-<p>So if I select <em>eighth</em> in Praat, the selection ends at 4.32 seconds either way, but it starts <strong>ten milliseconds earlier</strong> with Rust.</p>
-</blockquote>
-<p>Where would I put the line myself? I’d probably back up a word and listen from <em>by</em>.</p>
+<p>The first difference was at frame 396, which puts us 3.96 seconds into the recording. For the next ten milliseconds, C++ was still on the /aɪ/ at the end of <em>by</em>. Rust had already moved on to the /eɪ/ at the start of <em>eighth</em>. So if I select <em>eighth</em> in Praat, the selection ends at 4.32 seconds either way, but it starts ten milliseconds earlier with Rust. Where would I put the line myself? I’d probably back up a word and listen from <em>by</em>.</p>
 <p>What I wanted to know here was whether the two versions put the boundary in the same place. So why did Rust move on a frame earlier? The saved files list the transition ID on each decoder’s final path, one ID per frame. That’s how I found the first difference at frame 396. I didn’t have a record of the competing paths’ running scores during decoding, so I couldn’t tell what tipped the decision on this recording.</p>
 <p>Elsewhere in the port I tested the acoustic model on its own. I took features that had already been extracted from training and development data, gave C++ and Rust identical inputs, and compared the acoustic scores their Gaussian mixture models (GMMs) computed from scratch. Those scores are one input the decoder uses when choosing a path. My first Rust version did the arithmetic in <code>float64</code>, then converted the score to <code>float32</code> on its way to the decoder. Kaldi did some of the multiplies and adds in <code>float32</code> and used <code>float64</code> for part of the sum across Gaussians. On paper the formulas looked the same. In the code, rounding at different points changed the last few bits.</p>
 <p>I matched the places where Kaldi rounded and tried the same features again. All 10,872,727 GMM scores I compared now matched bit for bit. Starting from the audio meant matching the order of operations in the fast Fourier transform as well. I also had to match the order in which the decoder considered candidates whose scores were exactly tied. With those changes in place, I ran both recognizers on my Mac with the same English acoustic model. Across 8,423 recordings, every word and phone interval had the same start time and duration.</p>
@@ -161,11 +157,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>같은 녹음의 3.92–4.00초를 확대한 그림. 각 줄의 위쪽은 단어, 아래쪽은 음소다. 시간축의 한 칸은 10ms다.</figcaption>
 </figure>
 </div>
-<p>처음 차이가 난 건 396번 프레임, 그러니까 녹음에서 3.96초가 되는 지점이다. 여기서부터 10ms 동안 C++ 쪽은 아직 <em>by</em>의 끝소리인 /aɪ/에 머물러 있고, Rust 쪽은 벌써 <em>eighth</em>의 첫소리인 /eɪ/로 넘어가 있다.</p>
-<blockquote>
-<p>Praat에서 <em>eighth</em>를 고르면 끝은 둘 다 4.32초인데 시작은 Rust 쪽이 <strong>10ms 빠른</strong> 셈이다.</p>
-</blockquote>
-<p>그럼 나는 어디에 선을 그었을까? 나 같으면 일단 앞 단어인 <em>by</em>부터 같이 들어볼 것 같다.</p>
+<p>처음 차이가 난 건 396번 프레임, 그러니까 녹음에서 3.96초가 되는 지점이다. 여기서부터 10ms 동안 C++ 쪽은 아직 <em>by</em>의 끝소리인 /aɪ/에 머물러 있고, Rust 쪽은 벌써 <em>eighth</em>의 첫소리인 /eɪ/로 넘어가 있다. Praat에서 <em>eighth</em>를 고르면 끝은 둘 다 4.32초인데 시작은 Rust 쪽이 10ms 빠른 셈이다. 그럼 나는 어디에 선을 그었을까? 나 같으면 일단 앞 단어인 <em>by</em>부터 같이 들어볼 것 같다.</p>
 <p>이때 궁금했던 건 두 버전이 같은 자리에 경계를 그었느냐는 거였다. 그럼 왜 Rust가 한 프레임 먼저 넘어갔을까? 저장해 둔 파일에는 각 디코더가 최종적으로 고른 전이 ID가 프레임마다 적혀 있다. 그걸 나란히 보면 처음 갈라진 곳이 396번 프레임이라는 건 알 수 있다. 하지만 디코딩 도중에 경쟁하던 후보들의 누적 점수까지 기록해 둔 건 아니라서, 이 녹음에서 무엇이 선택을 갈랐는지는 짚어 내지 못했다.</p>
 <p>포팅한 코드를 확인하면서 음향 모델의 계산도 따로 시험해 봤다. 이번에는 학습용·개발용 데이터에서 미리 뽑아 둔 특징값을 C++과 Rust에 똑같이 넣었다. 그러고는 양쪽의 가우시안 혼합 모델(Gaussian Mixture Model, GMM)이 그 입력으로 새로 계산한 음향 점수를 비교했다. 디코더가 경로를 고를 때 쓰는 값 중 하나다. 처음에 내가 옮긴 코드는 <code>float64</code>로 계산하다가 디코더에 점수를 넘길 때 <code>float32</code>로 바꿨다. Kaldi는 중간에 곱하고 더하는 연산도 <code>float32</code>로 했고, 여러 가우시안의 점수를 합칠 때는 <code>float64</code>로 누적하는 부분이 있었다. 식은 같아 보여도 중간에 반올림을 몇 번 거치느냐에 따라 마지막 몇 비트가 달라졌다.</p>
 <p>Kaldi가 반올림하는 지점을 따라 Rust 버전의 점수 계산을 고치고 같은 특징값을 다시 넣었다. 이번에는 비교한 GMM 점수 10,872,727개가 비트 단위로 같았다. 녹음 파일부터 비교할 때는 소리에서 특징을 뽑는 FFT의 연산 순서도 맞췄다. 점수가 정확히 같은 후보가 둘일 때 디코더가 어느 쪽을 먼저 보는지도 맞췄고. 이렇게 고친 뒤 내 맥에서 같은 영어 음향 모델로 녹음 8,423개를 돌렸다. 각 인식기가 받아쓴 문장을 단어와 음소 구간으로 바꿔 보니, 모든 녹음에서 시작 시각과 길이가 일치했다.</p>

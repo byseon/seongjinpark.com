@@ -34,11 +34,7 @@ On one recording, both recognizers wrote *by eighth* for the last two words. In 
 
 ![A close-up of 3.92–4.00 s in the same recording. Each decoder has a word row with its phones underneath. The ticks are 10 ms apart.](by-eighth.png)
 
-The first difference was at frame 396, which puts us 3.96 seconds into the recording. For the next ten milliseconds, C++ was still on the /aɪ/ at the end of *by*. Rust had already moved on to the /eɪ/ at the start of *eighth*.
-
-> So if I select *eighth* in Praat, the selection ends at 4.32 seconds either way, but it starts **ten milliseconds earlier** with Rust.
-
-Where would I put the line myself? I’d probably back up a word and listen from *by*.
+The first difference was at frame 396, which puts us 3.96 seconds into the recording. For the next ten milliseconds, C++ was still on the /aɪ/ at the end of *by*. Rust had already moved on to the /eɪ/ at the start of *eighth*. So if I select *eighth* in Praat, the selection ends at 4.32 seconds either way, but it starts ten milliseconds earlier with Rust. Where would I put the line myself? I’d probably back up a word and listen from *by*.
 
 What I wanted to know here was whether the two versions put the boundary in the same place. So why did Rust move on a frame earlier? The saved files list the transition ID on each decoder’s final path, one ID per frame. That’s how I found the first difference at frame 396. I didn’t have a record of the competing paths’ running scores during decoding, so I couldn’t tell what tipped the decision on this recording.
 
@@ -101,11 +97,7 @@ LibriSpeech의 `test-clean` 녹음 2,620개를 돌려 보니, 2,617개에서 두
 
 ![같은 녹음의 3.92–4.00초를 확대한 그림. 각 줄의 위쪽은 단어, 아래쪽은 음소다. 시간축의 한 칸은 10ms다.](by-eighth.png)
 
-처음 차이가 난 건 396번 프레임, 그러니까 녹음에서 3.96초가 되는 지점이다. 여기서부터 10ms 동안 C++ 쪽은 아직 *by*의 끝소리인 /aɪ/에 머물러 있고, Rust 쪽은 벌써 *eighth*의 첫소리인 /eɪ/로 넘어가 있다.
-
-> Praat에서 *eighth*를 고르면 끝은 둘 다 4.32초인데 시작은 Rust 쪽이 **10ms 빠른** 셈이다.
-
-그럼 나는 어디에 선을 그었을까? 나 같으면 일단 앞 단어인 *by*부터 같이 들어볼 것 같다.
+처음 차이가 난 건 396번 프레임, 그러니까 녹음에서 3.96초가 되는 지점이다. 여기서부터 10ms 동안 C++ 쪽은 아직 *by*의 끝소리인 /aɪ/에 머물러 있고, Rust 쪽은 벌써 *eighth*의 첫소리인 /eɪ/로 넘어가 있다. Praat에서 *eighth*를 고르면 끝은 둘 다 4.32초인데 시작은 Rust 쪽이 10ms 빠른 셈이다. 그럼 나는 어디에 선을 그었을까? 나 같으면 일단 앞 단어인 *by*부터 같이 들어볼 것 같다.
 
 이때 궁금했던 건 두 버전이 같은 자리에 경계를 그었느냐는 거였다. 그럼 왜 Rust가 한 프레임 먼저 넘어갔을까? 저장해 둔 파일에는 각 디코더가 최종적으로 고른 전이 ID가 프레임마다 적혀 있다. 그걸 나란히 보면 처음 갈라진 곳이 396번 프레임이라는 건 알 수 있다. 하지만 디코딩 도중에 경쟁하던 후보들의 누적 점수까지 기록해 둔 건 아니라서, 이 녹음에서 무엇이 선택을 갈랐는지는 짚어 내지 못했다.
 
